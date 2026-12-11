@@ -20,7 +20,7 @@ spec:
         purpose: toleration-demo
         project: roboshop
     spec:
-      nodeselector: 
+      nodeSelector: 
         kubernetes.io/hostname: ip-192-168-37-209.ec2.internal  
       containers: 
       - name: nginx-toleration-demo
