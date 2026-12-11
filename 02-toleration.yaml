@@ -1,27 +1,27 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx
+  name: toleration-demo
   #nginx-headless labels
   labels:
-    purpose: headles-demo
+    purpose: toleration-demo
     project: roboshop
 spec: 
   replicas: 3
   #these labels are used to select pods
   selector:
     matchLabels:
-      purpose: headles-svc-demo
+      purpose: toleration-demo
       project: roboshop
   #pod definition
   template:
     metadata:
       labels: 
-        purpose: headles-svc-demo
+        purpose: toleration-demo
         project: roboshop
     spec:
       containers: 
-      - name: nginx
+      - name: nginx-toleration-demo
         image: nginx #nginx:alpine-perl  #deployment can handle the changes in image and automatically creates new pods and delete old pods
       tolerations:
         - key: "project"
