@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  #nginx-headless labels
+  labels:
+    purpose: headles-demo
+    project: roboshop
+spec: 
+  replicas: 2
+  #these labels are used to select pods
+  selector:
+    matchLabels:
+      purpose: headles-svc-demo
+      project: roboshop
+  #pod definition
+  template:
+    metadata:
+      labels: 
+        purpose: headles-svc-demo
+        project: roboshop
+    spec:
+      containers: 
+      - name: nginx
+        image: nginx #nginx:alpine-perl  #deployment can handle the changes in image and automatically creates new pods and delete old pods
