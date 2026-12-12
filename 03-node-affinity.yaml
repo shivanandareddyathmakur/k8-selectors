@@ -12,7 +12,7 @@ spec:
           - key: topology.k8s.aws/zone-id
             operator: In
             values:
-            - use1-az2
+            - use1-az6
           # - key: disktype
           #   operator: In
           #   values:
