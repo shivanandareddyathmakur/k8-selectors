@@ -1,25 +1,29 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx
+  name: taint-demo
   #nginx-headless labels
   labels:
-    purpose: headles-demo
+    purpose: taint-demo
     project: roboshop
 spec: 
-  replicas: 2
+  replicas: 3
   #these labels are used to select pods
   selector:
     matchLabels:
-      purpose: headles-svc-demo
+      purpose: taint-demo
       project: roboshop
   #pod definition
   template:
     metadata:
       labels: 
-        purpose: headles-svc-demo
+        purpose: taint-demo
         project: roboshop
     spec:
       containers: 
       - name: nginx
         image: nginx #nginx:alpine-perl  #deployment can handle the changes in image and automatically creates new pods and delete old pods
+
+#kubectl taint nodes <node-name> project=roboshop:NoSchedule
+#to taint a node use above command
+#if you want to schedule in that taint node then you need to toleration and node selectors in your manifest file 
