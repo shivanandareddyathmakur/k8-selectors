@@ -9,10 +9,10 @@ spec:
       requiredDuringSchedulingIgnoredDuringExecution:
         nodeSelectorTerms:
         - matchExpressions:
-          - key: topology.kubernetes.io/zone
+          - key: topology.k8s.aws/zone-id
             operator: In
             values:
-            - us-east-1b
+            - use1-az2
           # - key: disktype
           #   operator: In
           #   values:
