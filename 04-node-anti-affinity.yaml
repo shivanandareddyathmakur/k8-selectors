@@ -9,10 +9,10 @@ spec:
       requiredDuringSchedulingIgnoredDuringExecution:
         nodeSelectorTerms:
         - matchExpressions:
-          - key: topology.kubernetes.io/zone
+          - key: kubernetes.io/hostname
             operator: NotIn
             values:
-            - us-east-1b
+            - ip-192-168-18-142.ec2.internal
   containers:
   - name: nginx
     image: nginx
