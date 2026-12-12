@@ -21,7 +21,7 @@ spec:
         project: roboshop
     spec:
       nodeSelector: 
-        kubernetes.io/hostname: ip-192-168-37-209.ec2.internal  
+        topology.kubernetes.io/zone: us-east-1b
       containers: 
       - name: nginx-toleration-demo
         image: nginx #nginx:alpine-perl  #deployment can handle the changes in image and automatically creates new pods and delete old pods
